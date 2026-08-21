@@ -1,0 +1,67 @@
+// 여러 View에서 공통으로 쓰는 임시 Mock Data
+// (실무에서는 이 자리에 백엔드 API 호출이 들어간다)
+export const weatherMockList = [
+  {
+    id: 'city_01',
+    name: '서울',
+    temp: 28,
+    status: '맑음',
+    icon: '☀️',
+    humidity: 45,
+    wind: 2.1,
+    pressure: 1012,
+    fineDust: '보통',
+    observatory: '서울기상관측소',
+  },
+  {
+    id: 'city_02',
+    name: '수원',
+    temp: 24,
+    status: '비',
+    icon: '🌧️',
+    humidity: 82,
+    wind: 3.4,
+    pressure: 1008,
+    fineDust: '좋음',
+    observatory: '수원기상대',
+  },
+  {
+    id: 'city_03',
+    name: '부산',
+    temp: 26,
+    status: '구름',
+    icon: '☁️',
+    humidity: 70,
+    wind: 4.8,
+    pressure: 1010,
+    fineDust: '보통',
+    observatory: '부산지방기상청',
+  },
+  {
+    id: 'city_04',
+    name: '강릉',
+    temp: 22,
+    status: '흐림',
+    icon: '🌫️',
+    humidity: 65,
+    wind: 1.9,
+    pressure: 1015,
+    fineDust: '좋음',
+    observatory: '강릉기상대',
+  },
+  {
+    id: 'city_05',
+    name: '제주',
+    temp: 30,
+    status: '맑음',
+    icon: '🌤️',
+    humidity: 58,
+    wind: 5.2,
+    pressure: 1006,
+    fineDust: '나쁨',
+    observatory: '제주지방기상청',
+  },
+]
+
+// cityId로 도시 객체 1건을 찾아 반환 (없으면 undefined)
+export const findCityById = (cityId) => weatherMockList.find((city) => city.id === cityId)

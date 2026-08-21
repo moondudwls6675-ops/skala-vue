@@ -1,0 +1,84 @@
+@import './base.css';
+
+/* ==========================================================
+ * 전역 테마 토큰
+ *  - Element Plus 기본 색상을 하늘색 계열로 덮어써서
+ *    '날씨 대시보드'라는 주제와 톤을 맞춘다.
+ * ========================================================== */
+:root {
+  --el-color-primary: #3a86ff;
+  --el-color-primary-light-3: #7aa9ff;
+  --el-color-primary-light-5: #a9c6ff;
+  --el-color-primary-light-7: #d3e0ff;
+  --el-color-primary-light-9: #eef3ff;
+  --el-border-radius-base: 10px;
+
+  --sky-gradient: linear-gradient(135deg, #eaf3ff 0%, #f7fbff 45%, #fdf6ec 100%);
+  --card-shadow: 0 6px 18px rgba(58, 134, 255, 0.08);
+}
+
+body {
+  min-height: 100vh;
+  background: var(--sky-gradient);
+  background-attachment: fixed;
+  color: #2c3e50;
+  font-family:
+    'Pretendard',
+    'Apple SD Gothic Neo',
+    'Noto Sans KR',
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+#app {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+  font-weight: normal;
+}
+
+a {
+  text-decoration: none;
+  color: var(--el-color-primary);
+  transition: 0.2s;
+}
+
+/* 카드에 공통 그림자/보더를 얹어 밋밋함을 줄인다 */
+.el-card {
+  border: 1px solid rgba(58, 134, 255, 0.12);
+  box-shadow: var(--card-shadow) !important;
+  backdrop-filter: blur(2px);
+  background-color: rgba(255, 255, 255, 0.86);
+}
+
+/* 통계 숫자를 조금 더 크고 진하게 */
+.el-statistic__number {
+  font-weight: 700;
+  color: #1c3d6e;
+}
+
+/* 페이지 전환 애니메이션 (RouterView) */
+.fade-slide-enter-active,
+.fade-slide-leave-active {
+  transition:
+    opacity 0.22s ease,
+    transform 0.22s ease;
+}
+.fade-slide-enter-from {
+  opacity: 0;
+  transform: translateY(8px);
+}
+.fade-slide-leave-to {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-slide-enter-active,
+  .fade-slide-leave-active {
+    transition: none;
+  }
+}
